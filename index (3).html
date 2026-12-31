@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTX973GET"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GNTX973GET');
+    </script>
+    <!-- 🌟 SEO用タイトル & 説明文 -->
+    <title>心理シューティング：とりの丘学園 〜感情の影を撃ち抜く共感アクションゲーム〜</title>
+    <meta name="description" content="とりの丘学園の個性豊かなキャラクターと共に、劣等感や承認欲求といった『心の影』を言葉の弾丸で浄化する、新感覚の心理学シューティングゲーム。キャラクターの深層心理を体感せよ！">
+    <meta name="keywords" content="心理学ゲーム, シューティング, とりの丘学園, フリーゲーム, ブラウザゲーム">
+    
+    <meta property="og:url" content="https://mofu-mitsu.github.io/Psycho-Shooter/">
+    <meta property="og:title" content="心理シューティング：とりの丘学園">
+    <meta property="og:description" content="君の言葉が誰かの心を救う。とりの丘学園のメンバーと心の闇を昇華するシューティングゲーム！">
+    <meta property="og:image" content="https://mofu-mitsu.github.io/Psycho-Shooter/ogp.png"> <!-- 🌟 ここをURLにする -->
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- 🌟 Favicon -->
+    <link rel="icon" href="favicon.ico"> <!-- 🌟 favicon.icoを用意してね -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1330533639940949"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="game-container">
+        
+        <!-- タイトル画面 -->
+        <div id="title-screen" class="screen active">
+            <h1><i class="fa-solid fa-brain"></i> Psycho Shooter</h1>
+            <div class="input-group">
+                <i class="fa-solid fa-user-pen"></i>
+                <input type="text" id="player-name-input" placeholder="プレイヤー名" maxlength="10">
+            </div>
+            <button id="start-btn"><i class="fa-solid fa-play"></i> スタート</button>
+            <div class="rules-box">
+                <h3><i class="fa-solid fa-circle-info"></i> 遊び方の心得</h3>
+                <p>・<b>弾は「言葉」</b>：ネガティブな感情を打ち消して！</p>
+                <p>・<b>スキル</b>：青いゲージ満タンで発動！(🥊回復/凍結など)</p>
+                <p>・<b>ミニゲーム</b>：論破や精神統一を乗り越えろ！</p>
+                <p>・<b>難易度</b>：スコアが増えるほど敵が加速するゾ！</p>
+            </div>
+            <div class="home-link-area">
+                <a href="https://mofu-mitsu.github.io/" class="home-link-btn">
+                    <i class="fa-solid fa-house"></i> ホームへ戻る
+                </a>
+            </div>
+        </div>
+
+        <!-- ステージ選択 -->
+        <div id="stage-select-screen" class="screen">
+            <h2>向き合う感情を選んでね</h2>
+            <div id="stage-buttons" class="grid-container"></div>
+        </div>
+
+        <!-- プロフ画面 -->
+        <div id="profile-screen" class="screen" style="justify-content: flex-start; overflow-y: auto;">
+            <h2 id="prof-stage-title" style="margin-top: 20px;"></h2>
+            <div class="prof-container">
+                <div class="prof-card">
+                    <div class="prof-role">【メイン】 <span id="prof-main-class" class="class-badge"></span></div>
+                    <div class="prof-card-inner">
+                        <img id="prof-main-img" src="" alt="Main">
+                        <div class="prof-info"><h3 id="prof-main-fullname"></h3><p id="prof-main-desc"></p></div>
+                    </div>
+                </div>
+                <div class="prof-card">
+                    <div class="prof-role">【サポート】 <span id="prof-supp-class" class="class-badge"></span></div>
+                    <div class="prof-card-inner">
+                        <img id="prof-supp-img" src="" alt="Support">
+                        <div class="prof-info"><h3 id="prof-supp-fullname"></h3><p id="prof-supp-desc"></p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mode-select-area">
+                <button id="back-to-select-from-prof-btn"><i class="fa-solid fa-rotate-left"></i> 戻る</button>
+                <button id="start-battle-btn"><i class="fa-solid fa-crosshairs"></i> ストーリー</button>
+                <button id="start-endless-btn" style="background:#cc0066;"><i class="fa-solid fa-infinity"></i> エンドレス</button>
+                <button id="start-hard-btn" style="background:#000; color:#f00; border-color:#f00;"><i class="fa-solid fa-skull"></i> ハード</button>
+            </div>
+        </div>
+
+        <!-- ゲームUI -->
+        <div id="game-ui" class="hidden">
+            <div id="top-bar">
+                <div class="gauge-container">
+                    <i class="fa-solid fa-heart" style="color:#ff4444;"></i>
+                    <div id="hp-bar-bg" class="gauge-bg"><div id="hp-bar" class="gauge-fill hp-fill"></div></div>
+                </div>
+                <div class="score-box">
+                    <i class="fa-solid fa-star" style="color:#ffff44;"></i> 
+                    <span id="score-display">0</span><span id="score-max">/1000</span>
+                </div>
+                
+                <!-- 🌟 ここ！ 退出ボタンとセットで置く -->
+                <div id="ui-controls">
+                    <button id="sound-toggle-btn"><i id="sound-icon" class="fa-solid fa-volume-xmark"></i></button>
+                    <button id="quit-btn"><i class="fa-solid fa-door-open"></i> 退出</button>
+                </div>
+            </div>
+
+            <!-- スキルボタン -->
+            <div id="skill-container">
+                <button id="skill-btn" disabled><i class="fa-solid fa-bolt"></i> スキル</button>
+                <div class="gauge-bg skill-bg"><div id="skill-bar" class="gauge-fill skill-fill"></div></div>
+            </div>
+
+            <!-- セリフ枠 -->
+            <div id="dialogue-area">
+                <div class="chara-box"><img id="main-chara-img" src=""><div id="main-name" class="chara-name"></div></div>
+                <div id="dialogue-balloon" class="balloon"><span id="speaker-name"></span>「<span id="dialogue-text"></span>」</div>
+                <div class="chara-box"><img id="support-chara-img" src=""><div id="support-name" class="chara-name"></div></div>
+            </div>
+        </div>
+
+        <!-- リザルト画面 -->
+        <div id="result-screen" class="screen">
+            <h2 id="result-title"></h2>
+            <div class="result-dialogue">
+                <span id="result-speaker"></span>「<span id="result-text"></span>」
+            </div>
+            <h3 style="color: gold;">最終スコア: <span id="final-score">0</span> 点</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                <button id="share-btn" style="background:#1DA1F2;"><i class="fa-brands fa-twitter"></i> シェア</button>
+                <button id="back-to-select-btn"><i class="fa-solid fa-map"></i> ステージ選択</button>
+                <button id="back-to-title-btn"><i class="fa-solid fa-home"></i> 終了</button>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas" width="600" height="800"></canvas>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+<details id="tool-about" style="max-width:760px;margin:2.5em auto;padding:0 1.2em;font-size:15px;line-height:1.9;text-align:left;border-top:1px solid rgba(128,128,128,.35);">
+<summary style="cursor:pointer;padding:.6em 0;font-size:.8em;font-weight:500;opacity:.7;letter-spacing:.02em;">このツールについて（使い方・よくある質問）</summary>
+<div style="padding-bottom:1.5em;">
+<h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">心理シューティング とりの丘学園とは</h2>
+<p style="margin:0 0 1em;">とりの丘学園のキャラクターたちと一緒に、劣等感や承認欲求といった「心の影」を言葉の弾丸で撃っていくアクションゲームです。遊びながら、自分の感情に名前を付ける練習になるように作りました。</p>
+<h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">使い方</h2>
+<ol style="padding-left:1.5em;margin:0 0 1em;"><li>スタートを押し、向き合う感情を選びます。</li><li>弾は「言葉」です。ネガティブな感情に当てて打ち消します。</li><li>青いゲージが満タンになるとスキルが使えます（回復・凍結など）。</li><li>スコアが増えるほど敵の動きが速くなります。</li><li>終了時にスコアを共有できます。</li></ol>
+<h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">よくある質問</h2>
+<dl style="margin:0 0 1em;"><dt style="font-weight:bold;margin-top:.8em;">ステージはいくつありますか</dt><dd style="margin:.2em 0 0 0;">ストーリー・エンドレス・ハードの3つです。</dd><dt style="font-weight:bold;margin-top:.8em;">途中で終了できますか</dt><dd style="margin:.2em 0 0 0;">「終了」でいつでも抜けられます。</dd></dl>
+<p style="font-size:.85em;opacity:.75;margin:1.5em 0 0;">入力した内容はお使いの端末内（ブラウザ）で処理され、当サイトのサーバーには送信されません。アクセス解析のためGoogle Analyticsを利用しています。詳しくは<a href="https://mofu-mitsu.github.io/policy.html" style="color:inherit;">プライバシーポリシー</a>をご覧ください。</p>
+</div>
+</details><style>html,body{overflow:visible}</style><script>(function(){var d=document.getElementById('tool-about');if(!d)return;
+function vis(el){if(!el)return false;if(el.hasAttribute('hidden'))return false;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0)return false;return el.getClientRects().length>0;}
+var S=[],A=document.querySelectorAll('[id]');for(var i=0;i<A.length;i++){if(/^(start|title)[-_]?screen$/i.test(A[i].id))S.push(A[i]);}
+if(!S.length)return;var t=0,l=0;
+function sync(){t=0;l=Date.now();var on=false;for(var i=0;i<S.length;i++){if(vis(S[i])){on=true;break;}}d.style.display=on?'':'none';}
+function q(){if(t)return;var w=Date.now()-l;if(w>120){sync();}else{t=setTimeout(function(){t=0;sync();},120);}}
+sync();
+try{new MutationObserver(q).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class','style','hidden']});}catch(e){}
+setInterval(function(){if(!t)sync();},800);})();</script>
+<style>/* body が display:flex の行レイアウトなので、ツール説明をアプリの下に全幅で置く */body{flex-wrap:wrap}#tool-about{flex:0 0 100%;box-sizing:border-box}</style>
+</body>
+</html>
